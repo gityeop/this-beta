@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcfcfb">
+<title>this — iPad에서 Mac 화면에 손글씨 피드백</title>
+<meta name="description" content="Mac 화면을 iPad에서 보고, Apple Pencil로 표시한 부분을 Mac의 Claude나 Codex에 붙여넣으세요.">
+<link rel="icon" href="./icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#14141a;background:#fcfcfb;font-family:Inter,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;word-break:keep-all}
+main{max-width:1060px;margin:auto;padding:clamp(28px,6vw,78px) 6vw 48px}
+header{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:780;letter-spacing:-1.4px}header img{width:48px;height:48px;border-radius:12px;outline:1px solid #0001}
+h1{font-size:clamp(40px,6.7vw,78px);letter-spacing:-.065em;line-height:1.13;margin:clamp(56px,9vw,108px) 0 22px}mark{color:inherit;background:linear-gradient(176deg,transparent 64%,#b9c4ff 65%,#b9c4ff 91%,transparent 92%)}p{font-size:17px;line-height:1.65;color:#4c4d57;margin:0}
+section{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #24242b;margin:55px 0 30px}article{padding:24px 22px 24px 0}article+article{border-left:1px solid #dbdbe1;padding-left:30px}h2{font-size:23px;margin:0 0 7px}article p{font-size:15px}.action,.pending{display:inline-block;padding:13px 19px;border-radius:9px;margin-top:19px;font-weight:660}.action{background:#3546ba;color:white;text-decoration:none}.action:focus-visible{outline:3px solid #161944;outline-offset:4px}.action:hover{background:#253598}.pending{background:#ebebef;color:#424451}footer{border-top:1px solid #dbdbe1;padding-top:20px;font-size:14px;line-height:1.65;color:#5d5d65}
+@media(max-width:600px){section{grid-template-columns:1fr;margin-top:36px}article+article{border-left:0;border-top:1px solid #dbdbe1;padding-left:0}h1{margin-top:55px}}
+</style>
+<main>
+<header><img src="./icon.png" alt="" width="48" height="48">this</header>
+<h1>고치고 싶은 <mark>바로 여기,</mark><br>펜으로 짚어주세요.</h1>
+<p>Mac에 열린 AI 답변을 iPad에서 보고 Apple Pencil로 의견을 적으세요.<br>완료를 누르면 필기와 주변 문단을 담은 이미지가 Mac으로 돌아옵니다.</p>
+<section aria-label="기기별 설치">
+<article><h2>Mac</h2><p>macOS 14 이상 · Apple Silicon 및 Intel</p><a class="action" href="https://github.com/gityeop/this-beta/releases/download/mac-2.0.4/this-mac.dmg">Mac용 다운로드</a></article>
+<article><h2>iPad</h2><p>iPadOS 17 이상 · Apple Pencil로 필기</p><span class="pending">TestFlight 베타 준비 중</span></article>
+</section>
+<footer>두 기기에서 this를 열고 USB 케이블이나 같은 Wi-Fi로 연결하세요. 처음 연결할 때는 Mac에서 iPad를 승인해 주세요.</footer>
+</main></html>
