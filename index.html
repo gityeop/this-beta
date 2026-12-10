@@ -1,26 +1,81 @@
 <!doctype html>
-<html lang="ko">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fcfcfb">
-<title>this — iPad에서 Mac 화면에 손글씨 피드백</title>
-<meta name="description" content="Mac 화면을 iPad에서 보고, Apple Pencil로 표시한 부분을 Mac의 Claude나 Codex에 붙여넣으세요.">
-<link rel="icon" href="./icon.png">
-<style>
-*{box-sizing:border-box}body{margin:0;color:#14141a;background:#fcfcfb;font-family:Inter,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;word-break:keep-all}
-main{max-width:1060px;margin:auto;padding:clamp(28px,6vw,78px) 6vw 48px}
-header{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:780;letter-spacing:-1.4px}header img{width:48px;height:48px;border-radius:12px;outline:1px solid #0001}
-h1{font-size:clamp(40px,6.7vw,78px);letter-spacing:-.065em;line-height:1.13;margin:clamp(56px,9vw,108px) 0 22px}mark{color:inherit;background:linear-gradient(176deg,transparent 64%,#b9c4ff 65%,#b9c4ff 91%,transparent 92%)}p{font-size:17px;line-height:1.65;color:#4c4d57;margin:0}
-section{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #24242b;margin:55px 0 30px}article{padding:24px 22px 24px 0}article+article{border-left:1px solid #dbdbe1;padding-left:30px}h2{font-size:23px;margin:0 0 7px}article p{font-size:15px}.action,.pending{display:inline-block;padding:13px 19px;border-radius:9px;margin-top:19px;font-weight:660}.action{background:#3546ba;color:white;text-decoration:none}.action:focus-visible{outline:3px solid #161944;outline-offset:4px}.action:hover{background:#253598}.pending{background:#ebebef;color:#424451}footer{border-top:1px solid #dbdbe1;padding-top:20px;font-size:14px;line-height:1.65;color:#5d5d65}
-@media(max-width:600px){section{grid-template-columns:1fr;margin-top:36px}article+article{border-left:0;border-top:1px solid #dbdbe1;padding-left:0}h1{margin-top:55px}}
-</style>
-<main>
-<header><img src="./icon.png" alt="" width="48" height="48">this</header>
-<h1>고치고 싶은 <mark>바로 여기,</mark><br>펜으로 짚어주세요.</h1>
-<p>Mac에 열린 AI 답변을 iPad에서 보고 Apple Pencil로 의견을 적으세요.<br>완료를 누르면 필기와 주변 문단을 담은 이미지가 Mac으로 돌아옵니다.</p>
-<section aria-label="기기별 설치">
-<article><h2>Mac</h2><p>macOS 14 이상 · Apple Silicon 및 Intel</p><a class="action" href="https://github.com/gityeop/this-beta/releases/download/mac-2.0.4/this-mac.dmg">Mac용 다운로드</a></article>
-<article><h2>iPad</h2><p>iPadOS 17 이상 · Apple Pencil로 필기</p><span class="pending">TestFlight 베타 준비 중</span></article>
-</section>
-<footer>두 기기에서 this를 열고 USB 케이블이나 같은 Wi-Fi로 연결하세요. 처음 연결할 때는 Mac에서 iPad를 승인해 주세요.</footer>
-</main></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <meta name="description" content="Give AI handwritten feedback. Mark up a Mac screen on your iPad and send the note and the passage together to Claude or Codex.">
+  <title>this — Handwritten feedback for AI</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./demo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page masthead">
+    <a class="brand" href="#main" aria-label="this home"><img src="./icon.png" width="38" height="38" alt=""></a>
+    <nav aria-label="Main navigation"><a href="#demo">How it works</a><a href="#setup">Setup</a></nav>
+  </header>
+  <main id="main" class="page">
+    <section class="cover" aria-labelledby="headline">
+      <figure class="cover-art">
+        <img src="./assets/in-the-margin.webp" alt="An Apple Pencil circles “phone number” on the iPad beside a handwritten question, “optional?”" width="1122" height="1402" fetchpriority="high">
+        <span class="poster-type" aria-hidden="true">this</span>
+      </figure>
+      <div class="cover-copy">
+        <p class="overline">Handwritten feedback for AI</p>
+        <h1 id="headline">Point to <br><span>this.</span></h1>
+        <p class="deck">Circle a line on your iPad. Write what you’d change. Paste the marked passage into Claude or Codex on your Mac.</p>
+        <div class="actions">
+          <a class="download" href="https://github.com/gityeop/this-beta/releases/download/mac-2.0.4/this-mac.dmg">Download for Mac <span aria-hidden="true">↓</span></a>
+          <a class="demo-link" href="#demo">Try the demo <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+    </section>
+    <div class="platforms"><p><strong>Mac</strong> macOS 14+ <span> / </span> Intel &amp; Apple Silicon</p><p><strong>iPad</strong> iPadOS 17+ <span> / </span> TestFlight beta coming soon</p></div>
+    <section id="demo" class="spread" aria-labelledby="demo-heading">
+      <div class="story">
+        <p class="overline">How it works</p>
+        <h2 id="demo-heading">From ink<br>to <em>chat.</em></h2>
+        <p>Read your Mac screen on your iPad. Add a note with Apple Pencil, then tap <strong>Done</strong>. Your handwriting travels with just enough of the original passage to make sense.</p>
+        <p>Tap Done in the demo to see what lands in your chat.</p>
+      </div>
+      <div class="proof">
+        <div class="proof-header"><span class="overline">Interactive demo</span><span class="proof-location" id="location">iPad / Markup</span></div>
+        <div class="proof-content" id="source">
+          <p class="document-origin">Claude response</p>
+          <h3>A simpler sign-up flow</h3>
+          <p>Ask for an email address.<br><span class="circle">Require a phone number.</span></p>
+          <p class="hand">make this optional</p>
+        </div>
+        <div class="proof-content received" id="attachment" hidden>
+          <p class="document-origin">Claude on Mac · Message draft</p>
+          <div class="attached-note"><p>Ask for an email address.<br><span class="circle">Require a phone number.</span></p><p class="hand">make this optional</p></div>
+          <p class="filename">Feedback.png</p>
+        </div>
+        <div class="proof-tools"><span role="status" id="demo-status">Ready to send to your Mac.</span><button id="send" type="button" aria-controls="source attachment" disabled>Done ✓</button></div>
+        <noscript><p>Tapping Done in the app attaches the annotated passage as a PNG to the active Mac chat.</p></noscript>
+      </div>
+    </section>
+
+    <section class="field-notes" aria-labelledby="field-heading">
+      <h2 id="field-heading">Two screens, one workflow.</h2>
+      <div class="columns">
+        <article><h3>Stay with the text.</h3><p>Scroll the Mac with one finger. Pinch with two to look closer. Use the Pencil to mark the part you want to discuss.</p></article>
+        <article><h3>Switch views.</h3><p>Share a whole Mac display or a single window. If you work across Macs, swipe with three fingers to move between them.</p></article>
+        <article><h3>Keep a copy.</h3><p>Paste feedback straight into the active chat, or choose clipboard-only mode on the Mac and decide where the image goes.</p></article>
+      </div>
+    </section>
+
+    <section id="setup" class="spread setup" aria-labelledby="setup-heading">
+      <div class="story"><h2 id="setup-heading">Get <em>set up.</em></h2></div>
+      <div class="questions">
+        <details open><summary>What do I need?</summary><p>A Mac running macOS 14 or later (Apple Silicon or Intel), an iPad running iPadOS 17 or later, and an Apple Pencil. <a href="https://github.com/gityeop/this-beta/releases/download/mac-2.0.4/this-mac.dmg">Download the Mac app</a>. The iPad TestFlight beta is coming soon.</p></details>
+        <details><summary>How do I connect my iPad?</summary><p>Open this on both devices. Connect by USB or join the same Wi-Fi network. Choose your Mac on the iPad, approve the first connection on the Mac, then select the display or window to share. The app prefers USB when available.</p></details>
+        <details><summary>Where does my feedback go?</summary><p>Place the cursor in the chat input on your Mac before you tap Done. The marked passage is pasted there as a PNG. You decide when to send the message.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="page footer"><a href="#main" class="wordmark" aria-label="this, back to top">this</a><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>
